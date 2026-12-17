@@ -1,4 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="168" viewBox="0 0 960 168" role="img" aria-label="oi, i’m dan. A split keyboard and a cup of coffee.">
+<style>
+  /* The complete, still illustration is the default. */
+  .tap { opacity: 0; fill: #f9e2af }
+  @media (prefers-reduced-motion: no-preference) {
+    .letter { animation: type 1ms step-end backwards }
+    .cursor { animation: follow 2s step-end, blink 1.2s 2s step-end infinite }
+    .tap { animation: press 135ms steps(2) }
+    .steam { animation: rise 2.8s steps(2) infinite }
+    .steam.second { animation-delay: -1.4s }
+  }
+  @keyframes type { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes follow {
+    0% { transform: translateX(-414px) }
+    8% { transform: translateX(-362px) }
+    14.25% { transform: translateX(-337px) }
+    21.75% { transform: translateX(-304px) }
+    34.5% { transform: translateX(-287px) }
+    39.25% { transform: translateX(-262px) }
+    45.75% { transform: translateX(-237px) }
+    51.25% { transform: translateX(-164px) }
+    59% { transform: translateX(-147px) }
+    66.25% { transform: translateX(-98px) }
+    71.75% { transform: translateX(-49px) }
+    79.25% { transform: translateX(0px) }
+    100% { transform: translateX(0) }
+  }
+  @keyframes blink { 0%, 100% { opacity: 1 } 56% { opacity: 0 } }
+  @keyframes press {
+    0%, 60% { opacity: 1 }
+    100% { opacity: 0 }
+  }
+  @keyframes rise {
+    0%   { transform: translate(0, 0); opacity: 0 }
+    25%  { transform: translate(1px, -2px); opacity: 1 }
+    50%  { transform: translate(0, -4px); opacity: .85 }
+    75%  { transform: translate(-1px, -6px); opacity: .55 }
+    100% { transform: translate(0, -8px); opacity: 0 }
+  }
+</style>
 <defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#39394e"/></pattern>
 <g id="half">
 <path fill="#0e0e18" d="M0 10H34V5H52V0H95V4H114V10H134V114H111V104H91V98H19V84H0Z"/>
@@ -133,29 +172,38 @@
 <rect x="0" y="0" width="960" height="168" rx="14" fill="url(#grid)"/>
 <g transform="translate(7 7) scale(.91)">
 <path fill="#a6e3a1" d="M40 54h8v8h-8ZM40 62h16v8h-16ZM48 70h16v8h-16ZM56 78h16v8h-16ZM48 86h16v8h-16ZM40 94h16v8h-16ZM40 102h8v8h-8Z"/>
-<path fill="#cdd6f4" d="M106 70h24v8h-24ZM98 78h16v8h-16ZM122 78h16v8h-16ZM98 86h16v8h-16ZM122 86h16v8h-16ZM98 94h16v8h-16ZM122 94h16v8h-16ZM106 102h24v8h-24Z"/>
-<path fill="#cdd6f4" d="M147 54h16v8h-16ZM147 70h16v8h-16ZM147 78h16v8h-16ZM147 86h16v8h-16ZM147 94h16v8h-16ZM147 102h16v8h-16Z"/>
-<path fill="#cdd6f4" d="M180 94h16v8h-16ZM180 102h16v8h-16ZM180 110h8v8h-8ZM172 118h8v8h-8Z"/>
-<path fill="#cdd6f4" d="M222 54h16v8h-16ZM222 70h16v8h-16ZM222 78h16v8h-16ZM222 86h16v8h-16ZM222 94h16v8h-16ZM222 102h16v8h-16Z"/>
-<path fill="#cdd6f4" d="M247 54h16v8h-16ZM247 62h16v8h-16ZM247 70h8v8h-8Z"/>
-<path fill="#cdd6f4" d="M272 70h24v8h-24ZM304 70h24v8h-24ZM272 78h16v8h-16ZM296 78h16v8h-16ZM320 78h16v8h-16ZM272 86h16v8h-16ZM296 86h16v8h-16ZM320 86h16v8h-16ZM272 94h16v8h-16ZM296 94h16v8h-16ZM320 94h16v8h-16ZM272 102h16v8h-16ZM296 102h16v8h-16ZM320 102h16v8h-16Z"/>
-<path fill="#cba6f7" d="M386 54h16v8h-16ZM386 62h16v8h-16ZM370 70h32v8h-32ZM362 78h16v8h-16ZM386 78h16v8h-16ZM362 86h16v8h-16ZM386 86h16v8h-16ZM362 94h16v8h-16ZM386 94h16v8h-16ZM370 102h32v8h-32Z"/>
-<path fill="#cba6f7" d="M419 70h24v8h-24ZM435 78h16v8h-16ZM419 86h32v8h-32ZM411 94h16v8h-16ZM435 94h16v8h-16ZM419 102h32v8h-32Z"/>
-<path fill="#cba6f7" d="M460 70h32v8h-32ZM460 78h16v8h-16ZM484 78h16v8h-16ZM460 86h16v8h-16ZM484 86h16v8h-16ZM460 94h16v8h-16ZM484 94h16v8h-16ZM460 102h16v8h-16ZM484 102h16v8h-16Z"/>
-<rect x="512" y="102" width="30" height="8" rx="0" fill="#94e2d5"/>
+<path class="letter" style="animation-delay:160ms" fill="#cdd6f4" d="M106 70h24v8h-24ZM98 78h16v8h-16ZM122 78h16v8h-16ZM98 86h16v8h-16ZM122 86h16v8h-16ZM98 94h16v8h-16ZM122 94h16v8h-16ZM106 102h24v8h-24Z"/>
+<path class="letter" style="animation-delay:285ms" fill="#cdd6f4" d="M147 54h16v8h-16ZM147 70h16v8h-16ZM147 78h16v8h-16ZM147 86h16v8h-16ZM147 94h16v8h-16ZM147 102h16v8h-16Z"/>
+<path class="letter" style="animation-delay:435ms" fill="#cdd6f4" d="M180 94h16v8h-16ZM180 102h16v8h-16ZM180 110h8v8h-8ZM172 118h8v8h-8Z"/>
+<path class="letter" style="animation-delay:785ms" fill="#cdd6f4" d="M222 54h16v8h-16ZM222 70h16v8h-16ZM222 78h16v8h-16ZM222 86h16v8h-16ZM222 94h16v8h-16ZM222 102h16v8h-16Z"/>
+<path class="letter" style="animation-delay:915ms" fill="#cdd6f4" d="M247 54h16v8h-16ZM247 62h16v8h-16ZM247 70h8v8h-8Z"/>
+<path class="letter" style="animation-delay:1025ms" fill="#cdd6f4" d="M272 70h24v8h-24ZM304 70h24v8h-24ZM272 78h16v8h-16ZM296 78h16v8h-16ZM320 78h16v8h-16ZM272 86h16v8h-16ZM296 86h16v8h-16ZM320 86h16v8h-16ZM272 94h16v8h-16ZM296 94h16v8h-16ZM320 94h16v8h-16ZM272 102h16v8h-16ZM296 102h16v8h-16ZM320 102h16v8h-16Z"/>
+<path class="letter" style="animation-delay:1325ms" fill="#cba6f7" d="M386 54h16v8h-16ZM386 62h16v8h-16ZM370 70h32v8h-32ZM362 78h16v8h-16ZM386 78h16v8h-16ZM362 86h16v8h-16ZM386 86h16v8h-16ZM362 94h16v8h-16ZM386 94h16v8h-16ZM370 102h32v8h-32Z"/>
+<path class="letter" style="animation-delay:1435ms" fill="#cba6f7" d="M419 70h24v8h-24ZM435 78h16v8h-16ZM419 86h32v8h-32ZM411 94h16v8h-16ZM435 94h16v8h-16ZM419 102h32v8h-32Z"/>
+<path class="letter" style="animation-delay:1585ms" fill="#cba6f7" d="M460 70h32v8h-32ZM460 78h16v8h-16ZM484 78h16v8h-16ZM460 86h16v8h-16ZM484 86h16v8h-16ZM460 94h16v8h-16ZM484 94h16v8h-16ZM460 102h16v8h-16ZM484 102h16v8h-16Z"/>
+<rect class="cursor" x="512" y="102" width="30" height="8" rx="0" fill="#94e2d5"/>
 </g>
 <path d="M645 60V20H711V60" stroke="#6c7086" stroke-width="4" fill="none"/>
-<use href="#half" transform="translate(525 22) rotate(9 67 55)"/>
-<use href="#half" transform="translate(831 22) scale(-1 1) rotate(9 67 55)"/>
+<g transform="translate(525 22) rotate(9 67 55)">
+  <use href="#half"/>
+  <rect class="tap" x="77" y="73" width="15" height="12" rx="2" style="animation-delay:655ms"/>
+  <rect class="tap" x="77" y="73" width="15" height="12" rx="2" style="animation-delay:1145ms"/>
+  <rect class="tap" x="77" y="56" width="15" height="12" rx="2" style="animation-delay:1290ms"/>
+  <rect class="tap" x="23" y="49" width="15" height="12" rx="2" style="animation-delay:1400ms"/>
+</g>
+<g transform="translate(831 22) scale(-1 1) rotate(9 67 55)">
+  <use href="#half"/>
+  <rect class="tap" x="23" y="49" width="15" height="12" rx="2" style="animation-delay:125ms"/>
+  <rect class="tap" x="41" y="44" width="15" height="12" rx="2" style="animation-delay:250ms"/>
+  <rect class="tap" x="59" y="56" width="15" height="12" rx="2" style="animation-delay:400ms"/>
+  <rect class="tap" x="41" y="44" width="15" height="12" rx="2" style="animation-delay:750ms"/>
+  <rect class="tap" x="5" y="49" width="15" height="12" rx="2" style="animation-delay:880ms"/>
+  <rect class="tap" x="95" y="43" width="15" height="12" rx="2" style="animation-delay:990ms"/>
+  <rect class="tap" x="77" y="39" width="15" height="12" rx="2" style="animation-delay:1550ms"/>
+</g>
 <g transform="translate(853 53) scale(3)">
-<rect x="6" y="0" width="1" height="1" rx="0" fill="#9399b2"/>
-<rect x="10" y="0" width="1" height="1" rx="0" fill="#9399b2"/>
-<rect x="5" y="1" width="1" height="1" rx="0" fill="#9399b2"/>
-<rect x="9" y="1" width="1" height="1" rx="0" fill="#9399b2"/>
-<rect x="5" y="2" width="1" height="1" rx="0" fill="#9399b2"/>
-<rect x="9" y="2" width="1" height="1" rx="0" fill="#9399b2"/>
-<rect x="6" y="3" width="1" height="1" rx="0" fill="#9399b2"/>
-<rect x="10" y="3" width="1" height="1" rx="0" fill="#9399b2"/>
+<path class="steam" fill="#9399b2" d="M6 0h1v1H6v2h1v1H6V3H5V1h1Z"/>
+<path class="steam second" fill="#9399b2" d="M10 0h1v1h-1v2h1v1h-1V3H9V1h1Z"/>
 <rect x="3" y="5" width="10" height="1" rx="0" fill="#f5e0dc"/>
 <rect x="2" y="6" width="1" height="1" rx="0" fill="#f5e0dc"/>
 <rect x="3" y="6" width="10" height="1" rx="0" fill="#69433e"/>
