@@ -1,10 +1,6 @@
 ![Oi, I’m Dan. A split keyboard and a steaming cup of coffee.](./desk.svg)
 
-I’m a software engineer from Brazil. I’m building in stealth and figuring out the founder side of things as I go.
-
-I work with coding agents more than ever. One experiment I like is giving a few agents the same problem in parallel and comparing their approaches before I pick one.
-
-I keep some of my [workflows for Claude Code and Codex](https://github.com/dancorreia-swe/skills) here on GitHub. I adapted the PR skills from [Theo Browne’s tstack](https://github.com/t3dotgg/tstack).
+I’m a AI software engineer from Brazil. I'm building stuff and figuring out the founder side of things as I go.
 
 I contribute to open source when I can.
 
