@@ -1,16 +1,17 @@
-<h1 align="left">Hi <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Hand%20gestures/Waving%20Hand%20Light%20Skin%20Tone.png" alt="Waving Hand Light Skin Tone" width="35" height="35" />, I'm Daniel Correia</h1>
+![Oi, I’m Dan. A split keyboard and a cup of coffee.](./desk.svg)
 
-- 🚀 **Software Engineer** passionate about building robust, scalable, and maintainable software
-- ☕ Embracing **Test-Driven Development (TDD)** and continuously refining my workflow to deliver high-quality solutions
-- 🌱 Currently diving deep into **Elixir** and exploring OTP, concurrency and functional programming paradigms
-- ⚡ **Fun fact:** I translated Harvard's CS50 course into Portuguese! 🎬 [Check it out here](https://aldonunes001.github.io/CS50-MCZ/)
+I’m a software engineer from Brazil. I gave my AI coding agents two definitions of **done**.
 
-<div align="center">
-  <a href="#">
-    <img height="190rem" alt="GitHub Stats" src="https://github-readme-stats-ten-teal-63.vercel.app/api?username=dancorreia-swe&show_icons=true&theme=catppuccin_mocha&bg_color=00000000&border_radius=15&border_color=0d1117&count_private=true&rank_icon=github"/>
-  </a>
-  <a href="#">
-    <img height="190rem" alt="Most Used Languages" src="https://github-readme-stats-ten-teal-63.vercel.app/api/top-langs/?username=dancorreia-swe&langs_count=5&layout=compact&theme=dark&bg_color=0d1117&border_radius=15&border_color=0d1117"/>
-  </a>
-</div>
+With [`full stop`](https://github.com/dancorreia-swe/skills/tree/main/skills/full-stop), the agent leaves me a reviewed pull request with passing checks. With [`full send`](https://github.com/dancorreia-swe/skills/tree/main/skills/full-send), it can merge the PR too. Both are part of the [skills I use with Claude Code and Codex](https://github.com/dancorreia-swe/skills) in T3 Code.
 
+### Patches to tools I use
+
+- **[ccstatusline](https://github.com/sirmalloc/ccstatusline/pull/189)** · I added five `jj` widgets so I can see my Jujutsu workspace, bookmarks, and changes right in Claude Code. *Merged.*
+- **[Ardia](https://github.com/ardia-browser/ardia/pull/10936)** · Saving a GIF crashed my browser twice. I fixed the case where macOS never opens the Downloads popover and added a regression test. *Merged.*
+- **[UI Catalogue](https://github.com/Danil0v3s/ui-catalogue/pull/1)** · I built an MCP server that lets agents search real app screens in plain English. It helped find design references for this very page. *Proposed upstream.*
+
+### Keyboards and classrooms
+
+Hold Space on [my Sofle](https://github.com/dancorreia-swe/zmk-sofle/blob/main/config/eyelash_sofle.keymap) and `N E I O` become `← ↓ ↑ →`. A little bit of [Neovim](https://github.com/dancorreia-swe/.dotfiles/tree/main/nvim) in every app.
+
+I also worked with Aldo Nunes on [CS50-MCZ](https://cs50mcz.github.io/), a Portuguese adaptation of Harvard’s introduction to computer science.
