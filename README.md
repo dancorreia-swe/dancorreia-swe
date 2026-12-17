@@ -1,6 +1,6 @@
 ![Oi, I’m Dan. A split keyboard and a steaming cup of coffee.](./desk.svg)
 
-I’m a AI software engineer from Brazil. I'm building stuff and figuring out the founder side of things as I go.
+I’m an AI software engineer from Brazil. I'm building stuff and figuring out the founder side of things as I go.
 
 I contribute to open source when I can.
 
