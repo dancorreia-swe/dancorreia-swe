@@ -5,5 +5,5 @@ I’m an AI software engineer from Brazil. I'm building stuff and figuring out t
 I contribute to open source when I can.
 
 <!-- recent-prs:start -->
-[ardia#10936](https://github.com/ardia-browser/ardia/pull/10936) · [ui-catalogue#1](https://github.com/Danil0v3s/ui-catalogue/pull/1) (open) · [ccstatusline#189](https://github.com/sirmalloc/ccstatusline/pull/189)
+[ardia#11536](https://github.com/ardia-browser/ardia/pull/11536) (open) · [ardia#10936](https://github.com/ardia-browser/ardia/pull/10936) · [ui-catalogue#1](https://github.com/Danil0v3s/ui-catalogue/pull/1) (open)
 <!-- recent-prs:end -->
