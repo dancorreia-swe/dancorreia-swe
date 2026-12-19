@@ -11,3 +11,5 @@ I’m an AI software engineer from Brazil. I'm building stuff and figuring out t
 
 <img src="./assets/open.svg" alt="Open" title="Open" width="16" height="16" align="absmiddle">&nbsp; **[ui-catalogue#1](https://github.com/Danil0v3s/ui-catalogue/pull/1)** · Add an MCP server: natural-language search, flows, a gallery view and HTML boards
 <!-- recent-prs:end -->
+
+<p align="right"><code>:wq</code> ☕</p>

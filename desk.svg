@@ -2,12 +2,47 @@
 <style>
   /* The complete, still illustration is the default. */
   .tap { opacity: 0; fill: #f9e2af }
+  .heart { opacity: 0 }
+  .day { display: none }
+  /* An embedded SVG inherits the host page's color scheme. */
+  @media (prefers-color-scheme: light) {
+    .day { display: inline }
+    .night { display: none }
+    .desk { fill: url(#morning) }
+    #grid circle { fill: #d5d5e1 }
+    .prompt { fill: #198258 }
+    .letter { fill: #384360 }
+    .letter[fill="#cba6f7"] { fill: #7945ba }
+    .cursor { fill: #10877b }
+    .steam { fill: #747893 }
+    .saucer { fill: #d9c8c8 }
+    .mug [fill="#f5e0dc"] { fill: #ffcfc3 }
+    .mug [fill="#eba0ac"] { fill: #cf657b }
+    #half > path:first-child { fill: #bfc2d6 }
+    #half > path:nth-child(3) { fill: #585a79 }
+    #half [fill="#cdd6f4"] { fill: #faf9ff }
+    #half [fill="#b4befe"] { fill: #b4c3ff }
+    .tap { fill: #ffb661 }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .letter { animation: type 1ms step-end backwards }
     .cursor { animation: follow 2s step-end, blink 1.2s 2s step-end infinite }
     .tap { animation: press 135ms steps(2) }
     .steam { animation: rise 2.8s steps(2) infinite }
     .steam.second { animation-delay: -1.4s }
+    .vapour { animation: pause-steam 14s 3s infinite }
+    .heart { animation: float-heart 14s 3s steps(3) infinite }
+  }
+  @keyframes pause-steam {
+    0%, 16%, 100% { opacity: 1 }
+    2%, 12% { opacity: 0 }
+  }
+  @keyframes float-heart {
+    0%, 1% { transform: translateY(0); opacity: 0 }
+    4% { transform: translate(0, -3px); opacity: 1 }
+    8% { transform: translate(1px, -6px); opacity: 1 }
+    12% { transform: translate(0, -9px); opacity: .8 }
+    15%, 100% { transform: translate(0, -12px); opacity: 0 }
   }
   @keyframes type { from { opacity: 0 } to { opacity: 1 } }
   @keyframes follow {
@@ -39,6 +74,10 @@
   }
 </style>
 <defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#39394e"/></pattern>
+<linearGradient id="morning" x2="0" y2="1">
+  <stop stop-color="#e4efff"/>
+  <stop offset="1" stop-color="#fff2dd"/>
+</linearGradient>
 <g id="half">
 <path fill="#0e0e18" d="M0 10H34V5H52V0H95V4H114V10H134V114H111V104H91V98H19V84H0Z"/>
 <path fill="#585b70" d="M2 10H36V5H54V0H93V4H112V10H132V109H113V99H93V94H21V79H2Z"/>
@@ -168,10 +207,23 @@
 <rect x="114" y="87" width="15" height="17" rx="2" fill="#585b70"/>
 <rect x="114" y="85" width="15" height="16" rx="2" fill="#94e2d5"/>
 </g></defs>
-<rect x="0" y="0" width="960" height="168" rx="14" fill="#1e1e2e"/>
+<rect class="desk" x="0" y="0" width="960" height="168" rx="14" fill="#1e1e2e"/>
 <rect x="0" y="0" width="960" height="168" rx="14" fill="url(#grid)"/>
+<g transform="translate(914 18) scale(2)">
+  <g class="night">
+    <path fill="#f9e2af" d="M5 0h3v1H6v2H5v4h1v2h2v1h4V9h1v2h-2v2H8v1H5v-1H3v-1H2v-2H1V4h1V2h1V1h2Z"/>
+    <path fill="#b4befe" d="M12 1h1v2h2v1h-2v2h-1V4h-2V3h2Z M-6 6h1v1h1v1h-1v1h-1V8h-1V7h1Z"/>
+    <path fill="#f5c2e7" d="M16 14h1v1h1v1h-1v1h-1v-1h-1v-1h1Z"/>
+  </g>
+  <g class="day">
+    <path fill="#ef942f" d="M5 3h5v1h1v1h1v5h-1v1h-1v1H5v-1H4v-1H3V5h1V4h1Z M7 0h1v2H7z M7 13h1v2H7z M0 7h2v1H0z M13 7h2v1h-2z M2 2h2v2H2z M11 2h2v2h-2z M2 11h2v2H2z M11 11h2v2h-2z"/>
+    <path fill="#ffda76" d="M5 4h5v1h1v5h-1v1H5v-1H4V5h1Z"/>
+    <path fill="#c2d5ee" d="M-7 14H6v2H-7Z"/>
+    <path fill="#fff" d="M-7 13h2v-2h2V9h4v2h2v2h3v2H-7Z"/>
+  </g>
+</g>
 <g transform="translate(7 7) scale(.91)">
-<path fill="#a6e3a1" d="M40 54h8v8h-8ZM40 62h16v8h-16ZM48 70h16v8h-16ZM56 78h16v8h-16ZM48 86h16v8h-16ZM40 94h16v8h-16ZM40 102h8v8h-8Z"/>
+<path class="prompt" fill="#a6e3a1" d="M40 54h8v8h-8ZM40 62h16v8h-16ZM48 70h16v8h-16ZM56 78h16v8h-16ZM48 86h16v8h-16ZM40 94h16v8h-16ZM40 102h8v8h-8Z"/>
 <path class="letter" style="animation-delay:160ms" fill="#cdd6f4" d="M106 70h24v8h-24ZM98 78h16v8h-16ZM122 78h16v8h-16ZM98 86h16v8h-16ZM122 86h16v8h-16ZM98 94h16v8h-16ZM122 94h16v8h-16ZM106 102h24v8h-24Z"/>
 <path class="letter" style="animation-delay:285ms" fill="#cdd6f4" d="M147 54h16v8h-16ZM147 70h16v8h-16ZM147 78h16v8h-16ZM147 86h16v8h-16ZM147 94h16v8h-16ZM147 102h16v8h-16Z"/>
 <path class="letter" style="animation-delay:435ms" fill="#cdd6f4" d="M180 94h16v8h-16ZM180 102h16v8h-16ZM180 110h8v8h-8ZM172 118h8v8h-8Z"/>
@@ -201,9 +253,12 @@
   <rect class="tap" x="95" y="43" width="15" height="12" rx="2" style="animation-delay:990ms"/>
   <rect class="tap" x="77" y="39" width="15" height="12" rx="2" style="animation-delay:1550ms"/>
 </g>
-<g transform="translate(853 53) scale(3)">
+<g class="mug" transform="translate(853 53) scale(3)">
+<g class="vapour">
 <path class="steam" fill="#9399b2" d="M6 0h1v1H6v2h1v1H6V3H5V1h1Z"/>
 <path class="steam second" fill="#9399b2" d="M10 0h1v1h-1v2h1v1h-1V3H9V1h1Z"/>
+</g>
+<path class="heart" fill="#f46383" d="M5 -2h2v1h2v-1h2v1h1v2h-1v1h-1v1H9v1H7V3H6V2H5V1H4v-2h1Z"/>
 <rect x="3" y="5" width="10" height="1" rx="0" fill="#f5e0dc"/>
 <rect x="2" y="6" width="1" height="1" rx="0" fill="#f5e0dc"/>
 <rect x="3" y="6" width="10" height="1" rx="0" fill="#69433e"/>
@@ -252,6 +307,5 @@
 <rect x="5" y="15" width="6" height="1" rx="0" fill="#f5e0dc"/>
 <rect x="11" y="15" width="2" height="1" rx="0" fill="#eba0ac"/>
 <rect x="4" y="16" width="8" height="1" rx="0" fill="#eba0ac"/>
-<rect x="1" y="17" width="15" height="1" rx="0" fill="#11111b"/>
-<rect x="2" y="18" width="13" height="1" rx="0" fill="#11111b"/>
+<path class="saucer" fill="#11111b" d="M1 17h15v1h-1v1H2v-1H1Z"/>
 </g></svg>
