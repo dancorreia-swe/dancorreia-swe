@@ -31,6 +31,17 @@ async function* candidates() {
   throw new Error('Reached GitHub’s search limit')
 }
 
+// Titles can contain Markdown, mentions and HTML. Render them as plain text.
+function summary(title) {
+  const text = title
+    .replace(/[\p{Bidi_Control}\p{Cc}\p{Z}]+/gu, ' ')
+    .trim()
+    .replace(/^(?:feat|fix|docs|refactor|chore|test|perf|build|ci|style)(?:\([^)]*\))?!?:\s+/i, '')
+  const chars = Array.from(text)
+  const short = chars.length > 88 ? chars.slice(0, 87).join('').replace(/\s+\S{1,20}$/, '') + '…' : text
+  return short.replace(/[&<>\\`*_{}[\]()~|@#]/g, c => `&#${c.codePointAt(0)};`)
+}
+
 async function recent() {
   const links = []
   const repos = new Map()
@@ -39,7 +50,7 @@ async function recent() {
     if (pr.state !== 'open' && !pr.pull_request.merged_at) continue
     if (['OWNER', 'MEMBER'].includes(pr.author_association)) continue
 
-    // Only render canonical GitHub names and numbers, never user-supplied PR text.
+    // Only link to canonical GitHub pull request URLs.
     const match = /^https:\/\/github\.com\/([\w-]+)\/([\w.-]+)\/pull\/(\d+)$/.exec(pr.html_url)
     if (!match || match[1].toLowerCase() === author) continue
     const [url, owner, name, number] = match
@@ -51,10 +62,12 @@ async function recent() {
     if (repo?.visibility !== 'public' || repo.private !== false || repo.full_name !== slug) continue
     const license = repo.license?.spdx_id
     if (!license || license === 'NOASSERTION' || license === 'NONE') continue
-    links.push(`[${name}#${number}](${url})${pr.state === 'open' ? ' (open)' : ''}`)
+    const status = pr.state === 'open' ? 'Open' : 'Merged'
+    const icon = `<img src="./assets/${status.toLowerCase()}.svg" alt="${status}" title="${status}" width="16" height="16" align="absmiddle">`
+    links.push(`${icon}&nbsp; **[${name}#${number}](${url})** · ${summary(pr.title)}`)
     if (links.length === 3) break
   }
-  return links.join(' · ')
+  return links.join('\n\n')
 }
 
 const original = await readFile(readme, 'utf8')
@@ -63,6 +76,6 @@ const after = original.split(end)
 if (before.length !== 2 || after.length !== 2 || !before[1].includes(end)) {
   throw new Error('Expected one pair of contribution markers')
 }
-const line = await recent()
-const updated = before[0] + start + '\n' + line + '\n' + end + after[1]
+const entries = await recent()
+const updated = before[0] + start + '\n' + entries + '\n' + end + after[1]
 if (updated !== original) await writeFile(readme, updated)
